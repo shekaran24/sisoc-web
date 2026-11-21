@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { submitContactEnquiry } from "@/lib/contact.functions";
 import { Reveal } from "@/components/reveal";
 import { company, services } from "@/lib/site-data";
 
@@ -34,20 +34,23 @@ function Contact() {
     const form = new FormData(formEl);
     const get = (k: string) => String(form.get(k) ?? "").trim();
     setStatus("sending");
-    const { error } = await supabase.from("contact_submissions").insert({
-      name: get("name"),
-      company: get("company") || null,
-      email: get("email"),
-      phone: get("phone") || null,
-      service: get("service"),
-      message: get("message"),
-    });
-    if (error) {
+    try {
+      await submitContactEnquiry({
+        data: {
+          name: get("name"),
+          company: get("company"),
+          email: get("email"),
+          phone: get("phone"),
+          service: get("service"),
+          message: get("message"),
+          website: get("website"),
+        },
+      });
+      formEl.reset();
+      setStatus("sent");
+    } catch {
       setStatus("error");
-      return;
     }
-    formEl.reset();
-    setStatus("sent");
   }
 
   return (
@@ -76,6 +79,10 @@ function Contact() {
               onSubmit={handleSubmit}
               className="rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-9"
             >
+              <label className="sr-only" aria-hidden="true">
+                Website
+                <input name="website" tabIndex={-1} autoComplete="off" />
+              </label>
               <h2 className="font-display text-2xl font-semibold">Send an enquiry</h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 Fill in the details below and our team will get back to you.

@@ -1,10 +1,15 @@
+import { mkdirSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { defineConfig } from "drizzle-kit";
 
+const databasePath = process.env["DATABASE_PATH"] ?? "./data/sisoc.sqlite";
+mkdirSync(dirname(resolve(databasePath)), { recursive: true });
+
 export default defineConfig({
-  dialect: "postgresql",
+  dialect: "sqlite",
   schema: "./drizzle/schema.ts",
-  out: "./drizzle/migrations",
+  out: "./drizzle/sqlite",
   dbCredentials: {
-    url: process.env.LOVABLE_DB_MIGRATION_URL ?? "",
+    url: databasePath,
   },
 });

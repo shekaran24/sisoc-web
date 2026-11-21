@@ -1,29 +1,41 @@
-# Welcome to your Lovable project
+# SiSoC Web
 
-This project was built with [Lovable](https://lovable.dev).
+Company website built with TanStack Start, React, TypeScript, and Tailwind CSS.
 
-## Build with Lovable
+## Requirements
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- Node.js 22.12 or newer
+- npm
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Local Development
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
 
-## Built with
+The development command applies pending SQLite migrations before starting Vite. The database is created at `data/sisoc.sqlite` when the contact form is first used. Set `DATABASE_PATH` to choose another location.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Database
+
+SQLite schema is defined in `drizzle/schema.ts`; migrations are stored in `drizzle/sqlite/`.
+
+```sh
+npm run db:generate
+npm run db:migrate
+```
+
+After changing the schema, generate a migration, review its SQL, then apply it. Database files and local environment files are ignored by Git.
+
+## Production
+
+```sh
+npm run build
+npm start
+```
+
+The app runs as a Node.js server. Production hosting must provide persistent storage for the SQLite file. Set `DATABASE_PATH` to a file on that persistent volume; do not use ephemeral deployment storage for the database.
+
+## Contact Form Security
+
+Contact submissions are validated and stored by a server function. Same-origin CSRF checks, bounded input fields, a honeypot, and a per-email submission limit are enabled. Treat the database and its backups as sensitive because they contain contact details, and keep production secrets out of the repository.
