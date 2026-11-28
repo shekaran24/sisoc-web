@@ -17,8 +17,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content:
-          "SiSoC Engineering Solutions LLP | Engineering Solutions That Turn Complexity Into Competitive Advantage",
+        content: "SiSoC Engineering Solutions LLP | Engineering Solutions to automate the world",
       },
       {
         property: "og:description",
@@ -51,8 +50,8 @@ function Index() {
             </Reveal>
             <Reveal delay={100}>
               <h1 className="mt-6 font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-                <span className="text-hero-gradient">
-                  Engineering Solutions That Turn Complexity Into Competitive Advantage
+                <span className="text-black">
+                  Engineering Solutions to automate the world
                 </span>
               </h1>
             </Reveal>

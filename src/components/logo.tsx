@@ -1,4 +1,4 @@
-import logoAsset from "@/assets/ses-logo.png.asset.json";
+import logoAsset from "@/assets/ses-logo.webp";
 
 type LogoProps = {
   markClassName?: string;
@@ -10,7 +10,7 @@ export function Logo({ markClassName = "", subtitleClassName = "" }: LogoProps) 
   return (
     <>
       <img
-        src={logoAsset.url}
+        src={logoAsset}
         alt="SES logo"
         className={`h-8 w-auto shrink-0 ${markClassName}`}
         width={83}
